@@ -1,0 +1,64 @@
+[
+ {
+  "id": "1712bafe-be05-4a0e-89d4-17a3ed151bf5",
+  "title": "Potential Hello-World Scraper Botnet Activity",
+  "author": "Joseph A. M.",
+  "date": "2025-08-02",
+  "path": "rules/web/proxy_generic/proxy_hello_world_user_agent.yml",
+  "about": "Potential Hello-World Scraper Botnet Activity Detects network traffic potentially associated with a scraper botnet variant that uses the \"Hello-World/1.0\" user-agent string.",
+  "logic": "category proxy selection c-useragent Hello-World/1.0 cs-method GET condition selection",
+  "tags": [
+   "t1595"
+  ]
+ },
+ {
+  "id": "b4e6b016-a2ac-4759-ad85-8000b300d61e",
+  "title": "OpenCanary - TFTP Request",
+  "author": "Security Onion Solutions",
+  "date": "2024-03-08",
+  "path": "rules/application/opencanary/opencanary_tftp_request.yml",
+  "about": "OpenCanary - TFTP Request Detects instances where a TFTP service on an OpenCanary node has had a request.",
+  "logic": "category application product opencanary selection logtype 10001 condition selection",
+  "tags": [
+   "t1041"
+  ]
+ },
+ {
+  "id": "1a4bd6af-99ac-4466-b5b2-7b72b4a05462",
+  "title": "Security Event Logging Disabled via MiniNt Registry Key - Process",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2025-04-09",
+  "path": "rules/windows/process_creation/proc_creation_win_event_logging_disable_via_key_minint.yml",
+  "about": "Security Event Logging Disabled via MiniNt Registry Key - Process Detects attempts to disable security event logging by adding the `MiniNt` registry key.\nThis key is used to disable the Windows Event Log service, which collects and stores event logs from the operating system and applications.\nAdversaries may want to disable this service to prevent logging of security events that could be used to detect their activities.",
+  "logic": "category process_creation product windows selection_reg_img Image|endswith \\reg.exe OriginalFileName reg.exe selection_reg_cmd CommandLine|contains|all  add  \\SYSTEM\\CurrentControlSet\\Control\\MiniNt selection_powershell_img Image|endswith \\powershell.exe \\pwsh.exe \\powershell_ise.exe OriginalFileName PowerShell.EXE pwsh.dll selection_powershell_cmd1 CommandLine|contains New-Item  ni  selection_powershell_cmd2 CommandLine|contains \\SYSTEM\\CurrentControlSet\\Control\\MiniNt condition all of selection_reg_* or all of selection_powershell_*",
+  "tags": [
+   "t1685.001",
+   "t1112"
+  ]
+ },
+ {
+  "id": "22777c9e-873a-4b49-855f-6072ab861a52",
+  "title": "OpenCanary - SMB File Open Request",
+  "author": "Security Onion Solutions",
+  "date": "2024-03-08",
+  "path": "rules/application/opencanary/opencanary_smb_file_open.yml",
+  "about": "OpenCanary - SMB File Open Request Detects instances where an SMB service on an OpenCanary node has had a file open request.",
+  "logic": "category application product opencanary selection logtype 5000 condition selection",
+  "tags": [
+   "t1021",
+   "t1005"
+  ]
+ },
+ {
+  "id": "128faeef-79dd-44ca-b43c-a9e236a60f49",
+  "title": "Unfamiliar Sign-In Properties",
+  "author": "Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'",
+  "date": "2023-09-03",
+  "path": "rules/cloud/azure/identity_protection/azure_identity_protection_unfamilar_sign_in.yml",
+  "about": "Unfamiliar Sign-In Properties Detects sign-in with properties that are unfamiliar to the user. The detection considers past sign-in history to look for anomalous sign-ins.",
+  "logic": "product azure service riskdetection selection riskEventType unfamiliarFeatures condition selection",
+  "tags": [
+   "t1078"
+  ]
+ }
+]
